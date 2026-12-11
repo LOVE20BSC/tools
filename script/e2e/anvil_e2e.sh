@@ -127,15 +127,22 @@ cleanup() {
         printf '\nanvil stopped.\n'
     fi
 
+    local restore_failed=0
     if [ -n "$BACKUP_DIR" ] && [ -d "$BACKUP_DIR" ]; then
         local f
         for f in "$BACKUP_DIR"/*; do
             [ -e "$f" ] || continue
-            cp "$f" "$NETWORK_DIR/$(basename "$f")" || \
+            cp "$f" "$NETWORK_DIR/$(basename "$f")" || {
+                restore_failed=1
                 printf 'warning: could not restore %s - original kept in %s\n' "$(basename "$f")" "$BACKUP_DIR"
+            }
         done
-        rm -rf "$BACKUP_DIR" || true
-        printf 'Address and network files restored.\n'
+        if [ "$restore_failed" -eq 0 ]; then
+            rm -rf "$BACKUP_DIR" || true
+            printf 'Address and network files restored.\n'
+        else
+            printf 'warning: restoration incomplete - recovery copies retained in %s\n' "$BACKUP_DIR"
+        fi
     fi
     return "$status"
 }
