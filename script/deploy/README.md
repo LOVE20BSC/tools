@@ -135,7 +135,7 @@ printf 'BATCH_TRANSFER_ADDRESS=\n' > script/network/bsc97_dev/addresses.batch-tr
 
 约束：
 
-- **不设覆盖全仓的 `one_click_deploy.sh`**：`tools` 里的工具彼此独立，一个工具部署失败不该阻塞另一个；每个工具一个入口，按需执行。按 [dev-standards](https://github.com/LOVE20BSC/matt-gov/blob/main/docs/dev-standards.md) §6.1，`tools` 的已部署合约集合按设计会持续新增，因此只按模块给 `one_click_deploy_<tool>.sh`。
+- **每个工具使用独立的部署入口** `one_click_deploy_<tool>.sh`。工具彼此独立，按需部署，不设全仓统一部署脚本。
 - **工具之间不互相调用入口脚本，也不复制别的仓库的地址文件**：`tools` 只放不依赖其他已部署合约的合约。要写一个依赖别处部署物的合约，那是 `periphery` 的位置，不是这里。
 - **各工具的部署输入互不要求存在**：`11_deploy_a.sh` 不得因为 `b.params` 缺失或变动而失败。
 - `test/deploy_scripts_test.py` 会按 `script/network/<net>/` 目录逐个检查必需文件、键名与地址格式，新增工具时同步扩展它的期望集合。
@@ -162,4 +162,4 @@ python3 test/deploy_scripts_test.py      # 部署脚本回归：不联网、不�
 script/e2e/anvil_e2e.sh                  # 端到端：起链 → 部署 → 实调 → 还原
 ```
 
-公开参数和地址会随仓库发布到 GitHub Pages。`network.params` 的 `RPC_URL` 只填公开节点；验证 API Key、密码和带凭据的私有 RPC 统一写入已忽略的 `.account`，其中 `RPC_URL` 可覆盖公开节点。部署步骤必需 `.account`；只读校验在它存在时读取；验证步骤仅在实际提交验证时要求其中的 `ETHERSCAN_API_KEY`，不接受环境变量补位。
+[网络参数和合约地址](../network/)随仓库公开。`network.params` 的 `RPC_URL` 只填公开节点；验证 API Key、密码和带凭据的私有 RPC 统一写入已忽略的 `.account`，其中 `RPC_URL` 可覆盖公开节点。部署步骤必需 `.account`；只读校验在它存在时读取；验证步骤仅在实际提交验证时要求其中的 `ETHERSCAN_API_KEY`，不接受环境变量补位。

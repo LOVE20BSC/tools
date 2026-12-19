@@ -2,7 +2,7 @@
 
 本仓只放不依赖其他已部署合约、功能单一的纯工具。当前唯一工具是 `BatchTransfer`，它不持有协议状态、不参与治理，也不需要先部署 `core`、`action`、`group-chat` 或 `dex`。
 
-迁移来源、旧新 ABI 对账和迁移阶段的测试记录集中在 [Matt-Gov 迁移差异档案](https://github.com/LOVE20BSC/matt-gov/blob/main/.scratch/interface-diff/tools-batch-transfer.md)。本 README 只说明当前实现、接口和使用方式。
+[合约实现](src/BatchTransfer.sol) · [调用接口](src/interfaces/IBatchTransfer.sol) · [测试用例](test/BatchTransfer.t.sol)
 
 ## 依赖与接口
 
@@ -12,7 +12,7 @@
 
 本仓只声明 `lib/forge-std` 一个子模块。需要的外部 ERC20 调用面由 `src/interfaces/IERC20Minimal.sol` 声明，BatchTransfer 自有 ABI 由 `src/interfaces/IBatchTransfer.sol` 维护。`remappings.txt` 只有 `@forge-std/`，`foundry.toml` 关闭自动 remapping，未声明的依赖会在编译期失败。
 
-依赖版本由子模块 gitlink 与 `foundry.lock` 在同一提交固定，`.gitmodules` 声明路径与 URL。跨仓工程规范见 [Matt-Gov 合约开发规范](https://github.com/LOVE20BSC/matt-gov/blob/main/docs/dev-standards.md)。
+依赖版本由子模块 gitlink 与 `foundry.lock` 在同一提交固定，`.gitmodules` 声明路径与 URL。构建与测试步骤见[持续集成配置](.github/workflows/ci.yml)。
 
 ## 当前状态
 
